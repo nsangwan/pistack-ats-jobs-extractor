@@ -1,0 +1,18 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "pricingPerEvent": {
+    "actorChargeEvents": {
+      "actor-start": {
+        "eventTitle": "Actor start",
+        "eventDescription": "Charged once when the Actor starts.",
+        "eventPriceUsd": 0.001
+      },
+      "job-extracted": {
+        "eventTitle": "Job extracted",
+        "eventDescription": "Charged once per normalized job saved to the dataset.",
+        "eventPriceUsd": 0.0015,
+        "isPrimaryEvent": true
+      }
+    }
+  }
+}

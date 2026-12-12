@@ -1,0 +1,290 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "ats",
+      "companySlug",
+      "companyName",
+      "title",
+      "department",
+      "team",
+      "employmentType",
+      "locationRaw",
+      "locations",
+      "workplaceType",
+      "isRemote",
+      "seniority",
+      "salaryMin",
+      "salaryMax",
+      "salaryCurrency",
+      "salaryPeriod",
+      "salaryRaw",
+      "postedAt",
+      "updatedAt",
+      "applyUrl",
+      "jobUrl",
+      "descriptionText",
+      "scrapedAt"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "ID",
+        "description": "Stable identifier in ATS:companySlug:externalId format."
+      },
+      "ats": {
+        "type": "string",
+        "title": "ATS",
+        "description": "Source applicant tracking system.",
+        "enum": [
+          "greenhouse",
+          "lever",
+          "ashby",
+          "smartrecruiters",
+          "workable",
+          "recruitee",
+          "bamboohr"
+        ]
+      },
+      "companySlug": {
+        "type": "string",
+        "title": "Company slug",
+        "description": "Identifier used by the ATS job board."
+      },
+      "companyName": {
+        "type": "string",
+        "title": "Company",
+        "description": "Employer name from the ATS when available."
+      },
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "description": "Job title as published."
+      },
+      "department": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Department",
+        "description": "Department supplied by the ATS."
+      },
+      "team": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Team",
+        "description": "Team supplied by the ATS."
+      },
+      "employmentType": {
+        "type": "string",
+        "title": "Employment type",
+        "description": "Standard employment category.",
+        "enum": [
+          "full_time",
+          "part_time",
+          "contract",
+          "intern",
+          "temporary",
+          "other"
+        ]
+      },
+      "locationRaw": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Location",
+        "description": "Primary location as published or assembled from the ATS location fields."
+      },
+      "locations": {
+        "type": "array",
+        "title": "Locations",
+        "description": "All available locations tied to this posting.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "workplaceType": {
+        "type": "string",
+        "title": "Workplace",
+        "description": "Work arrangement for the role.",
+        "enum": [
+          "remote",
+          "hybrid",
+          "onsite",
+          "unknown"
+        ]
+      },
+      "isRemote": {
+        "type": "boolean",
+        "title": "Remote",
+        "description": "True when workplaceType is remote."
+      },
+      "seniority": {
+        "type": "string",
+        "title": "Seniority",
+        "description": "Job level inferred from the title or provider data.",
+        "enum": [
+          "intern",
+          "junior",
+          "mid",
+          "senior",
+          "staff",
+          "lead",
+          "manager",
+          "director",
+          "vp",
+          "c_level",
+          "unknown"
+        ]
+      },
+      "salaryMin": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Salary minimum",
+        "description": "Lower amount in the original currency."
+      },
+      "salaryMax": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Salary maximum",
+        "description": "Upper amount in the original currency."
+      },
+      "salaryCurrency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Salary currency",
+        "description": "ISO 4217 currency code when known."
+      },
+      "salaryPeriod": {
+        "type": "string",
+        "title": "Salary period",
+        "description": "Pay interval for the reported amount.",
+        "enum": [
+          "year",
+          "month",
+          "hour",
+          "unknown"
+        ]
+      },
+      "salaryRaw": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Salary",
+        "description": "Source compensation range or text."
+      },
+      "postedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Posted",
+        "description": "Posting timestamp in ISO 8601 when available.",
+        "format": "date-time"
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Updated",
+        "description": "Latest update timestamp in ISO 8601 when available.",
+        "format": "date-time"
+      },
+      "applyUrl": {
+        "type": "string",
+        "title": "Apply URL",
+        "description": "Application URL, or the listing URL when the ATS only provides one link.",
+        "format": "uri"
+      },
+      "jobUrl": {
+        "type": "string",
+        "title": "Job URL",
+        "description": "Public posting URL.",
+        "format": "uri"
+      },
+      "descriptionText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Description",
+        "description": "Cleaned description text when enabled and available."
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "ISO 8601 timestamp for this extraction.",
+        "format": "date-time"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "companyName",
+          "ats",
+          "locationRaw",
+          "workplaceType",
+          "salaryRaw",
+          "postedAt",
+          "applyUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "companyName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "ats": {
+            "label": "ATS",
+            "format": "text"
+          },
+          "locationRaw": {
+            "label": "Location",
+            "format": "text"
+          },
+          "workplaceType": {
+            "label": "Workplace",
+            "format": "text"
+          },
+          "salaryRaw": {
+            "label": "Salary",
+            "format": "text"
+          },
+          "postedAt": {
+            "label": "Posted",
+            "format": "date"
+          },
+          "applyUrl": {
+            "label": "Apply URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

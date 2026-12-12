@@ -1,0 +1,124 @@
+{
+  "title": "ATS & Career Site Jobs Extractor",
+  "description": "Supply public ATS boards or company career sites and choose which jobs to return.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": [
+    "targets"
+  ],
+  "properties": {
+    "targets": {
+      "title": "Career sites and ATS boards",
+      "type": "array",
+      "description": "Enter one public company domain, career URL, or ATS slug per line.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "greenhouse:stripe",
+        "ashby:linear",
+        "lever:spotify"
+      ],
+      "prefill": [
+        "greenhouse:stripe",
+        "ashby:linear",
+        "lever:spotify"
+      ],
+      "minItems": 1
+    },
+    "keywords": {
+      "title": "Include keywords",
+      "type": "array",
+      "description": "Keep jobs matching any keyword in the title, department, team, or description.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "excludeKeywords": {
+      "title": "Exclude title keywords",
+      "type": "array",
+      "description": "Drop jobs whose title contains any excluded keyword.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "Keep jobs whose location contains any supplied value, ignoring case.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "remoteOnly": {
+      "title": "Remote only",
+      "type": "boolean",
+      "description": "Keep jobs classified as remote.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "departments": {
+      "title": "Departments and teams",
+      "type": "array",
+      "description": "Keep jobs whose department or team contains any supplied value, ignoring case.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "seniorityLevels": {
+      "title": "Seniority levels",
+      "type": "array",
+      "description": "Filter by one or more levels: intern, junior, mid, senior, staff, lead, manager, director, vp, c_level.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "postedWithinDays": {
+      "title": "Posted or updated within days",
+      "type": "integer",
+      "description": "Keep jobs with a posting or update date within this many days.",
+      "editor": "number",
+      "minimum": 1
+    },
+    "includeDescription": {
+      "title": "Include descriptions",
+      "type": "boolean",
+      "description": "Store job descriptions as cleaned plain text.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxJobsPerCompany": {
+      "title": "Maximum jobs per company",
+      "type": "integer",
+      "description": "Limit how many postings to read from each company board, before filtering.",
+      "editor": "number",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxTotalJobs": {
+      "title": "Maximum jobs to save",
+      "type": "integer",
+      "description": "Limit the number of dataset items across all targets.",
+      "editor": "number",
+      "default": 2000,
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "concurrency": {
+      "title": "Concurrent targets",
+      "type": "integer",
+      "description": "Limit the number of company targets processed at once.",
+      "editor": "number",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    }
+  }
+}
